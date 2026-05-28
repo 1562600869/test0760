@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>书法培训班管理系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖌️ 书法培训班管理系统</h1>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="students">学员管理</button>
+            <button class="tab-btn" data-tab="lessons">课时记录</button>
+            <button class="tab-btn" data-tab="works">作品记录</button>
+            <button class="tab-btn" data-tab="progress">学员进度</button>
+            <button class="tab-btn" data-tab="excellent">本月优秀作品</button>
+        </nav>
+
+        <main>
+            <section id="students" class="tab-content active">
+                <div class="card">
+                    <h2>添加学员</h2>
+                    <form id="student-form" class="form-grid">
+                        <div class="form-group">
+                            <label>姓名 *</label>
+                            <input type="text" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>年龄</label>
+                            <input type="number" name="age" min="1" max="120">
+                        </div>
+                        <div class="form-group">
+                            <label>学习字体</label>
+                            <select name="font_style">
+                                <option value="楷书">楷书</option>
+                                <option value="行书">行书</option>
+                                <option value="草书">草书</option>
+                                <option value="篆书">篆书</option>
+                                <option value="隶书">隶书</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>入学日期</label>
+                            <input type="date" name="enroll_date">
+                        </div>
+                        <button type="submit" class="btn btn-primary">添加学员</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2>学员列表</h2>
+                    <div class="table-container">
+                        <table id="students-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>姓名</th>
+                                    <th>年龄</th>
+                                    <th>学习字体</th>
+                                    <th>入学日期</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="lessons" class="tab-content">
+                <div class="card">
+                    <h2>记录课时</h2>
+                    <form id="lesson-form" class="form-grid">
+                        <div class="form-group">
+                            <label>学员 *</label>
+                            <select name="student_id" required class="student-select">
+                                <option value="">请选择学员</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>日期 *</label>
+                            <input type="date" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>课时时长(小时) *</label>
+                            <input type="number" name="duration" step="0.5" min="0.5" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>老师点评</label>
+                            <textarea name="comment" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">记录课时</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2>课时列表</h2>
+                    <div class="table-container">
+                        <table id="lessons-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>学员</th>
+                                    <th>日期</th>
+                                    <th>时长</th>
+                                    <th>老师点评</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="works" class="tab-content">
+                <div class="card">
+                    <h2>添加作品</h2>
+                    <form id="work-form" class="form-grid">
+                        <div class="form-group">
+                            <label>学员 *</label>
+                            <select name="student_id" required class="student-select">
+                                <option value="">请选择学员</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>日期 *</label>
+                            <input type="date" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>作品名称 *</label>
+                            <input type="text" name="work_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>得分(1-100) *</label>
+                            <input type="number" name="score" min="1" max="100" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>老师评语</label>
+                            <textarea name="comment" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">添加作品</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2>作品列表</h2>
+                    <div class="table-container">
+                        <table id="works-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>学员</th>
+                                    <th>日期</th>
+                                    <th>作品名称</th>
+                                    <th>得分</th>
+                                    <th>老师评语</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="progress" class="tab-content">
+                <div class="card">
+                    <h2>学员进度统计</h2>
+                    <div class="table-container">
+                        <table id="progress-table">
+                            <thead>
+                                <tr>
+                                    <th>学员</th>
+                                    <th>学习字体</th>
+                                    <th>入学日期</th>
+                                    <th>累计课时</th>
+                                    <th>作品数量</th>
+                                    <th>作品平均分</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="excellent" class="tab-content">
+                <div class="card">
+                    <h2>🏆 本月优秀作品 (得分 ≥ 90)</h2>
+                    <div id="excellent-works" class="excellent-grid">
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
